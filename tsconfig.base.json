@@ -1,0 +1,33 @@
+{
+	"compileOnSave": false,
+	"compilerOptions": {
+		"rootDir": ".",
+		"resolveJsonModule": true,
+		"sourceMap": true,
+		"declaration": false,
+		"moduleResolution": "node",
+		"emitDecoratorMetadata": true,
+		"experimentalDecorators": true,
+		"importHelpers": true,
+		"target": "es2015",
+		"module": "esnext",
+		"lib": ["es2020", "dom"],
+		"skipLibCheck": true,
+		"skipDefaultLibCheck": true,
+		"baseUrl": ".",
+		"paths": {
+			"@esm-front/shared": ["libs/shared/src/index.ts"],
+			"@esm-front/shared/hooks": ["libs/shared/src/hooks/index.ts"],
+			"@esm-front/shared-ui": ["libs/shared-ui/src/index.ts"],
+			"@esm-front/shared/enum": ["libs/shared/src/enum/index.ts"],
+			"@esm-front/shared/interface": ["libs/shared/src/interfaces/index.ts"],
+			"@esm-front/shared/schema": ["libs/shared/src/schemas/index.ts"],
+			"@esm-front/shared/types": ["libs/shared/src/types/index.ts"],
+			"@esm-front/shared/utils": ["libs/shared/src/utils/index.ts"],
+			"@esm-front/shared/variables": ["libs/shared/src/variables/index.ts"],
+			"@user-dashboard/*": ["apps/user-dashboard/src/*"],
+			"@parent-dashboard/*": ["apps/parent-dashboard/src/*"]
+		}
+	},
+	"exclude": ["node_modules", "tmp", "dist"]
+}

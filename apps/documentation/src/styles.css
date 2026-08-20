@@ -1,0 +1,599 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--background: 0 0% 100%;
+		--foreground: 224 71.4% 4.1%;
+		--card: 0 0% 100%;
+		--card-foreground: 224 71.4% 4.1%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 224 71.4% 4.1%;
+		--primary: 262.1 83.3% 57.8%;
+		--primary-foreground: 210 20% 98%;
+		--secondary-foreground: 220.9 39.3% 11%;
+		--muted: 240 4.8% 95.9%;
+		--secondary: 240 4.8% 95.9%;
+		--accent: 240 4.8% 95.9%;
+		--muted-foreground: 220 8.9% 46.1%;
+		--accent-foreground: 220.9 39.3% 11%;
+		--destructive: 0 84.2% 60.2%;
+		--destructive-foreground: 210 20% 98%;
+		--border: 220 13% 91%;
+		--input: 220 13% 91%;
+		--ring: 262.1 83.3% 57.8%;
+		--radius: 0.65rem;
+		--chart-1: 12 76% 61%;
+		--chart-2: 173 58% 39%;
+		--layout-background: 150, 0%, 97%;
+		--chart-3: 197 37% 24%;
+		--chart-4: 43 74% 66%;
+		--chart-5: 27 87% 67%;
+		--veil: 210, 14%, 98%;
+		--vibrant-orange: 34 94% 30%;
+		--levender: 267.69 95.12% 91.96%;
+		--breadcrumb-inactive: 216 23.81% 95.88%;
+
+		/* sidebar */
+		--sidebar-background: 0 0% 98%;
+		--sidebar-foreground: 240 5.3% 26.1%;
+		--sidebar-primary: 240 5.9% 10%;
+		--sidebar-primary-foreground: 0 0% 98%;
+		--sidebar-accent: 240 4.8% 95.9%;
+		--sidebar-accent-foreground: 240 5.9% 10%;
+		--sidebar-border: 220 13% 91%;
+		--sidebar-ring: 217.2 91.2% 59.8%;
+
+		--sidebar-width: "20rem";
+		--sidebar-width-mobile: "20rem";
+
+		/* --- docs viewer -------------------------------------------------- */
+		/* Single source of truth for the sticky header. The shell, the sticky
+		   rails and the heading scroll-margins all read this, so an anchor
+		   never lands underneath the header. */
+		--header-height: 3.5rem;
+		/* Reading measure for the document column. */
+		--docs-measure: 68ch;
+		--docs-rule: 220 14% 92%;
+		--docs-ink-soft: 220 9% 42%;
+		--docs-mark: 45 94% 88%;
+		--docs-mark-foreground: 28 74% 24%;
+	}
+
+	@media (min-width: 1024px) {
+		:root {
+			--header-height: 4rem;
+		}
+	}
+
+	.dark {
+		--breadcrumb-inactive: 216 23.81% 95.88%;
+		--layout-background: 230 40% 10%;
+		--background: 220 45% 7%;
+		--foreground: 210 20% 98%;
+		--levender: 267.69 95.12% 91.96%;
+		--veil: 220 30% 18%;
+		--card: 224 71.4% 4.1%;
+		--vibrant-orange: 34 94% 30%;
+		--card-foreground: 210 20% 98%;
+		--popover: 224 71.4% 4.1%;
+		--popover-foreground: 210 20% 98%;
+		--primary: 263.4 70% 50.4%;
+		--primary-foreground: 210 20% 98%;
+		--secondary: 215 27.9% 16.9%;
+		--secondary-foreground: 210 20% 98%;
+		--muted: 215 27.9% 16.9%;
+		--muted-foreground: 217.9 10.6% 64.9%;
+		--accent: 215 27.9% 16.9%;
+		--accent-foreground: 210 20% 98%;
+		--destructive: 0 62.8% 30.6%;
+		--destructive-foreground: 210 20% 98%;
+		--input: 215 27.9% 16.9%;
+		--border: 215 27.9% 16.9%;
+		--ring: 263.4 70% 50.4%;
+		--chart-1: 220 70% 50%;
+		--chart-2: 160 60% 45%;
+		--chart-3: 30 80% 55%;
+		--chart-4: 280 65% 60%;
+		--chart-5: 340 75% 55%;
+
+		/* sidebar */
+		--sidebar-background: 240 5.9% 15%;
+		--sidebar-foreground: 240 4.8% 90%;
+		--sidebar-primary: 0 0% 98%;
+		--sidebar-primary-foreground: 240 5.9% 20%;
+		--sidebar-accent: 240 5% 30%;
+		--sidebar-accent-foreground: 240 4.8% 95%;
+		--sidebar-border: 240 3.7% 25%;
+		--sidebar-ring: 217.2 91.2% 65%;
+
+		--sidebar-width: "20rem";
+		--sidebar-width-mobile: "20rem";
+
+		/* Light enough that a 1px spine and a table hairline stay visible against
+		   the dark page — `--border` alone reads as black here. */
+		--docs-rule: 217 20% 27%;
+		--docs-ink-soft: 217 12% 65%;
+		--docs-mark: 41 88% 16%;
+		--docs-mark-foreground: 45 94% 82%;
+	}
+
+	* {
+		@apply border-border;
+		box-sizing: border-box;
+	}
+
+	/* Inter is set on the root and inherited, rather than forced onto every
+	   element with `*`. A `* { font-family }` rule beats inheritance on every
+	   descendant, so the document column could never hand its serif down to a
+	   <span> or <strong>. Form controls and code don't inherit fonts from the
+	   UA, so they're named explicitly. */
+	html {
+		font-family:
+			"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+			Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+	}
+
+	button,
+	input,
+	optgroup,
+	select,
+	textarea {
+		font-family: inherit;
+	}
+
+	code,
+	kbd,
+	pre,
+	samp {
+		font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	}
+
+	/* Keyboard users need to see where they are. The previous global
+	   `outline: none` removed that for every control in the app. */
+	:focus-visible {
+		@apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm;
+	}
+
+	body {
+		@apply bg-background text-foreground !pointer-events-auto;
+	}
+
+	/* One scroller: the page. Anchors clear the sticky header via
+	   scroll-padding rather than per-heading inline styles. */
+	html {
+		scroll-padding-top: calc(var(--header-height) + 1.5rem);
+		-webkit-text-size-adjust: 100%;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@layer utilities {
+	/* Chrome, Safari and Opera */
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+
+	.no-scrollbar {
+		-ms-overflow-style: none;
+		/* IE and Edge */
+		scrollbar-width: none;
+		/* Firefox */
+	}
+
+	.hide-password-toggle::-ms-reveal,
+	.hide-password-toggle::-ms-clear {
+		visibility: hidden;
+		pointer-events: none;
+		display: none;
+	}
+}
+
+/* For Chrome and Safari */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+/* For Internet Explorer */
+input[type="search"]::-ms-clear,
+input[type="search"]::-ms-reveal {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+::-webkit-scrollbar {
+	@apply w-2.5 h-2.5;
+}
+
+::-webkit-scrollbar-track {
+	@apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	@apply rounded-full bg-border border-[1px] border-transparent border-solid bg-clip-padding;
+}
+
+/* ==========================================================================
+   The document column
+   --------------------------------------------------------------------------
+   Chrome (header, sidebar, search) stays Inter — that's the product talking.
+   The document is set in Literata, so the type itself tells the reader they
+   are reading a manual rather than operating an interface.
+
+   These rules deliberately carry the `.docs-doc .minimal-tiptap-editor`
+   prefix: the shared editor's own typography lives at
+   `.minimal-tiptap-editor .ProseMirror <el>` and is tuned for dashboard
+   forms. Matching that specificity would leave the winner up to stylesheet
+   injection order, so every override here is one class more specific. Nothing
+   in libs/shared-ui is touched, so the admin editor keeps its form scale.
+   ========================================================================== */
+
+.docs-doc {
+	font-family: "Literata", Georgia, "Times New Roman", serif;
+	font-optical-sizing: auto;
+}
+
+.docs-doc .docs-measure {
+	max-width: var(--docs-measure);
+}
+
+/* Page title. Set tighter and heavier than the prose it introduces. */
+.docs-doc .docs-title {
+	font-family: "Literata", Georgia, serif;
+	font-size: 1.625rem;
+	font-weight: 600;
+	line-height: 1.18;
+	letter-spacing: -0.014em;
+	text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+	.docs-doc .docs-title {
+		font-size: 1.9375rem;
+	}
+}
+
+/* The eyebrow and meta line are interface, not document — Inter, small, and
+   deliberately not scoped to `.docs-doc`: the same label style is used by the
+   table of contents, the section bar and the search results, none of which live
+   inside the document column. */
+.docs-eyebrow,
+.docs-meta {
+	font-family: "Inter", system-ui, sans-serif;
+}
+
+.docs-eyebrow {
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.085em;
+	text-transform: uppercase;
+	color: hsl(var(--docs-ink-soft));
+}
+
+/* --- prose ---------------------------------------------------------------- */
+
+.docs-doc .minimal-tiptap-editor .ProseMirror {
+	font-size: 1rem;
+	line-height: 1.72;
+	color: hsl(var(--foreground));
+	max-width: var(--docs-measure);
+	padding: 0;
+}
+
+@media (min-width: 640px) {
+	.docs-doc .minimal-tiptap-editor .ProseMirror {
+		font-size: 1.0625rem;
+	}
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror > * + * {
+	margin-top: 1.1em;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror p {
+	margin: 0;
+	text-wrap: pretty;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror h1,
+.docs-doc .minimal-tiptap-editor .ProseMirror h2,
+.docs-doc .minimal-tiptap-editor .ProseMirror h3,
+.docs-doc .minimal-tiptap-editor .ProseMirror h4 {
+	font-family: "Literata", Georgia, serif;
+	font-weight: 600;
+	letter-spacing: -0.008em;
+	color: hsl(var(--foreground));
+	text-wrap: balance;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror h1 {
+	font-size: 1.5rem;
+	line-height: 1.25;
+	margin: 2.25em 0 0.7em;
+}
+
+/* A hairline above each H2 is the manual's section break — it gives the eye
+   somewhere to land when skimming for the one procedure you came for. */
+.docs-doc .minimal-tiptap-editor .ProseMirror h2 {
+	font-size: 1.3125rem;
+	line-height: 1.32;
+	margin: 2.6em 0 0.65em;
+	padding-top: 1.5em;
+	border-top: 1px solid hsl(var(--docs-rule));
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror h3 {
+	font-size: 1.125rem;
+	line-height: 1.4;
+	margin: 2em 0 0.5em;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror h4 {
+	font-size: 1rem;
+	line-height: 1.45;
+	margin: 1.75em 0 0.4em;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror :is(h1, h2, h3, h4):first-child {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror :is(h1, h2, h3, h4) {
+	scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+/* Lists. Bullets are quiet; ordered lists get mono numerals hanging in the
+   margin because a numbered list in these docs is an actual procedure — the
+   order carries information the reader has to follow. */
+.docs-doc .minimal-tiptap-editor .ProseMirror ul {
+	list-style: none;
+	padding-left: 0;
+	margin: 0;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror ul > li {
+	position: relative;
+	padding-left: 1.4rem;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror ul > li::before {
+	content: "";
+	position: absolute;
+	left: 0.3rem;
+	top: 0.72em;
+	width: 0.3125rem;
+	height: 0.3125rem;
+	border-radius: 1px;
+	background: hsl(var(--docs-ink-soft));
+	opacity: 0.55;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror ol {
+	counter-reset: docs-step;
+	list-style: none;
+	padding-left: 0;
+	margin: 0;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror ol > li {
+	counter-increment: docs-step;
+	position: relative;
+	padding-left: 2.125rem;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror ol > li::before {
+	content: counter(docs-step);
+	position: absolute;
+	left: 0;
+	top: 0.22em;
+	min-width: 1.375rem;
+	font-family: "IBM Plex Mono", ui-monospace, monospace;
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.5;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	color: hsl(var(--primary));
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror li + li {
+	margin-top: 0.45em;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror li > ul,
+.docs-doc .minimal-tiptap-editor .ProseMirror li > ol {
+	margin-top: 0.45em;
+	padding-left: 0.25rem;
+}
+
+/* Nested ordered lists step back to letters and drop the accent numerals —
+   only the top level is the procedure. */
+.docs-doc .minimal-tiptap-editor .ProseMirror ol ol {
+	counter-reset: docs-substep;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror ol ol > li {
+	counter-increment: docs-substep;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror ol ol > li::before {
+	content: counter(docs-substep, lower-alpha) ".";
+	color: hsl(var(--docs-ink-soft));
+}
+
+/* Links, code, quotes */
+.docs-doc .minimal-tiptap-editor .ProseMirror a,
+.docs-doc .minimal-tiptap-editor .ProseMirror a.link {
+	color: hsl(var(--primary));
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+	text-decoration-color: hsl(var(--primary) / 0.35);
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror a:hover {
+	text-decoration-color: hsl(var(--primary));
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror code,
+.docs-doc .minimal-tiptap-editor .ProseMirror code.inline {
+	font-family: "IBM Plex Mono", ui-monospace, monospace;
+	font-size: 0.8125em;
+	padding: 0.15em 0.35em;
+	border: 0;
+	border-radius: 4px;
+	background: hsl(var(--muted));
+	color: hsl(var(--foreground));
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror pre {
+	border-radius: 10px;
+	border: 1px solid hsl(var(--docs-rule));
+	overflow-x: auto;
+	font-size: 0.8125rem;
+	line-height: 1.6;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror pre code {
+	padding: 0.9rem 1rem;
+	background: transparent;
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror blockquote {
+	margin: 1.6em 0;
+	padding: 0.15em 0 0.15em 1.1rem;
+	border-left: 2px solid hsl(var(--primary) / 0.4);
+	color: hsl(var(--docs-ink-soft));
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror hr {
+	margin: 2.5em 0;
+	border: 0;
+	border-top: 1px solid hsl(var(--docs-rule));
+}
+
+.docs-doc .minimal-tiptap-editor .ProseMirror img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 10px;
+	border: 1px solid hsl(var(--docs-rule));
+}
+
+/* Tables get their own horizontal scroller (see wrapDocTables) instead of
+   squeezing four columns into a 360px phone. */
+.docs-doc .docs-table-scroll {
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	margin: 1.6em 0;
+	border: 1px solid hsl(var(--docs-rule));
+	border-radius: 10px;
+}
+
+.docs-doc .docs-table-scroll table {
+	table-layout: auto;
+	min-width: 34rem;
+	margin: 0;
+	font-size: 0.9375rem;
+	border-collapse: collapse;
+}
+
+.docs-doc .docs-table-scroll :is(td, th) {
+	border: 0;
+	border-bottom: 1px solid hsl(var(--docs-rule));
+	padding: 0.6rem 0.85rem;
+	vertical-align: top;
+}
+
+.docs-doc .docs-table-scroll th {
+	font-family: "Inter", system-ui, sans-serif;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	color: hsl(var(--docs-ink-soft));
+	background: hsl(var(--muted) / 0.6);
+}
+
+.docs-doc .docs-table-scroll tr:last-child :is(td, th) {
+	border-bottom: 0;
+}
+
+/* Authored content occasionally carries a hardcoded near-black inline colour
+   from the rich-text editor, which disappears against the dark background.
+   Only those values are handed back to the theme; intentional colours stay. */
+.dark .docs-doc .ProseMirror [style*="rgb(15, 17, 21)"],
+.dark .docs-doc .ProseMirror [style*="rgb(0, 0, 0)"],
+.dark .docs-doc .ProseMirror [style*="#000"] {
+	color: inherit !important;
+}
+
+/* --------------------------------------------------------------------------
+   The navigation spine
+   --------------------------------------------------------------------------
+   The active page is marked with the same violet tick the table of contents
+   uses, so "where I am in the site" and "where I am in the page" are spoken in
+   one visual language instead of a filled pill in one rail and a coloured line
+   in the other.
+   -------------------------------------------------------------------------- */
+
+.docs-nav-item[data-active="true"]::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 3px;
+	height: 1rem;
+	border-radius: 9999px;
+	background: hsl(var(--primary));
+}
+
+/* Sub-entries hang off the group's existing hairline, so their tick is drawn
+   on that line rather than at the button's own edge. */
+.docs-nav-item--sub[data-active="true"]::before {
+	left: -0.6875rem;
+	height: 1.125rem;
+}
+
+/* Touch targets. A 24px chevron is not tappable; on phones every nav row and
+   its disclosure button get a 44px hit area. */
+@media (max-width: 1023px) {
+	[data-sidebar="menu-button"],
+	[data-sidebar="menu-sub-button"] {
+		min-height: 2.75rem;
+	}
+
+	[data-docs-toggle] {
+		min-height: 2.75rem;
+		min-width: 2.75rem;
+	}
+}
+
+/* --- search match highlight ---------------------------------------------- */
+
+.docs-mark {
+	background: hsl(var(--docs-mark));
+	color: hsl(var(--docs-mark-foreground));
+	border-radius: 3px;
+	padding: 0 0.15em;
+	font-weight: 500;
+}

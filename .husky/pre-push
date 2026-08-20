@@ -1,0 +1,7 @@
+echo '🏗️👷 Styling, testing and building your project before pushing'
+
+yarn run format:write || (
+    echo 'NX TEST Failed. Run yarn run test, add changes and try commit again.';
+    false;
+    exit 1
+)

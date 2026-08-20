@@ -1,0 +1,296 @@
+/* FullCalendar Custom Styles — ESM Education Platform */
+
+/* ─── Core Variables ──────────────────────────────────────── */
+.fc {
+	--fc-border-color: hsl(var(--border));
+	--fc-button-text-color: hsl(var(--secondary-foreground));
+	--fc-button-bg-color: hsl(var(--secondary));
+	--fc-button-border-color: transparent;
+	--fc-button-hover-bg-color: hsl(var(--accent));
+	--fc-button-hover-border-color: transparent;
+	--fc-button-active-bg-color: hsl(var(--primary));
+	--fc-button-active-border-color: hsl(var(--primary));
+	--fc-button-active-text-color: hsl(var(--primary-foreground));
+	--fc-event-bg-color: hsl(var(--primary) / 0.1);
+	--fc-event-border-color: hsl(var(--primary));
+	--fc-event-text-color: hsl(var(--foreground));
+	--fc-page-bg-color: transparent;
+	--fc-neutral-bg-color: hsl(var(--muted));
+	--fc-neutral-text-color: hsl(var(--muted-foreground));
+	--fc-today-bg-color: hsl(var(--primary) / 0.04);
+	height: 100%;
+	position: relative;
+	width: 100%;
+}
+
+/* ─── Toolbar ─────────────────────────────────────────────── */
+.fc .fc-toolbar {
+	padding: 0.375rem 0 1rem;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+
+.fc .fc-toolbar-title {
+	color: hsl(var(--foreground));
+	font-size: 1.0625rem;
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+
+.fc .fc-button {
+	font-weight: 500;
+	border-radius: 7px;
+	height: 2rem;
+	padding: 0 0.75rem;
+	font-size: 0.8125rem;
+	line-height: 1;
+	text-transform: none;
+	transition: all 0.15s ease;
+	box-shadow: none !important;
+	letter-spacing: 0;
+}
+
+.fc .fc-button:focus {
+	box-shadow: 0 0 0 2px hsl(var(--ring) / 0.25) !important;
+	outline: none;
+}
+
+.fc .fc-button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.fc .fc-button-active,
+.fc .fc-button.fc-button-active {
+	background-color: hsl(var(--primary)) !important;
+	border-color: hsl(var(--primary)) !important;
+	color: hsl(var(--primary-foreground)) !important;
+}
+
+.fc .fc-button-group .fc-button {
+	border-radius: 0;
+}
+
+.fc .fc-button-group .fc-button:first-child {
+	border-radius: 7px 0 0 7px;
+}
+
+.fc .fc-button-group .fc-button:last-child {
+	border-radius: 0 7px 7px 0;
+}
+
+/* ─── Column Headers ──────────────────────────────────────── */
+.fc-col-header-cell {
+	@apply border bg-secondary/40 p-1;
+}
+
+.fc .fc-col-header-cell {
+	padding: 0.4375rem 0.5rem;
+	font-weight: 500;
+	color: hsl(var(--muted-foreground));
+	font-size: 0.6875rem;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+/* ─── Events ──────────────────────────────────────────────── */
+.fc .fc-event {
+	border-width: 1px !important;
+	border-style: solid !important;
+	border-radius: 5px !important;
+	padding: 1px 5px !important;
+	font-size: 0.72rem !important;
+	font-weight: 500 !important;
+	cursor: pointer !important;
+	transition:
+		filter 0.15s ease,
+		transform 0.1s ease,
+		box-shadow 0.15s ease !important;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	margin: 1px 2px !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+}
+
+.fc .fc-event:hover {
+	filter: brightness(0.93);
+	transform: translateY(-1px);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dark .fc .fc-event:hover {
+	filter: brightness(1.12);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+.fc .fc-event-title {
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.fc .fc-event-time {
+	font-weight: 400;
+	font-size: 0.65rem;
+	opacity: 0.72;
+	margin-bottom: 1px;
+}
+
+/* ─── Today Highlight ─────────────────────────────────────── */
+.fc .fc-daygrid-day.fc-day-today {
+	background-color: hsl(var(--primary) / 0.04);
+}
+
+.fc .fc-daygrid-day.fc-day-today .fc-daygrid-day-number {
+	background-color: hsl(var(--primary));
+	color: hsl(var(--primary-foreground));
+	border-radius: 50%;
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	font-size: 0.8rem;
+	margin: 0.125rem 0.125rem 0 0;
+}
+
+.fc .fc-daygrid-day-number {
+	color: hsl(var(--foreground));
+	padding: 0.3rem 0.4rem;
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+
+/* ─── Time Grid ───────────────────────────────────────────── */
+.fc .fc-timegrid-axis {
+	@apply bg-secondary/25;
+	border-right: none;
+}
+
+.fc .fc-timegrid-slot-label {
+	color: hsl(var(--muted-foreground));
+	font-size: 0.6875rem;
+	font-weight: 400;
+}
+
+.fc .fc-timegrid-now-indicator-line {
+	border-color: hsl(var(--destructive));
+	border-top-width: 2px;
+}
+
+.fc .fc-timegrid-now-indicator-arrow {
+	border-top-color: hsl(var(--destructive));
+	border-bottom-color: hsl(var(--destructive));
+}
+
+/* ─── List View ───────────────────────────────────────────── */
+.fc .fc-list-event {
+	cursor: pointer;
+}
+
+.fc .fc-list-event:hover td {
+	background-color: hsl(var(--accent)) !important;
+	color: hsl(var(--accent-foreground)) !important;
+}
+
+.dark .fc-list-table .fc-list-event:hover td {
+	background-color: hsl(var(--secondary)) !important;
+	color: hsl(var(--secondary-foreground)) !important;
+}
+
+.fc .fc-list-event-dot {
+	border-radius: 50%;
+	border-width: 5px;
+}
+
+.fc .fc-list-day-cushion {
+	background-color: hsl(var(--secondary) / 0.5);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	padding: 6px 14px;
+}
+
+.fc .fc-list-empty-cushion {
+	font-size: 0.875rem;
+	color: hsl(var(--muted-foreground));
+}
+
+/* ─── Popover ─────────────────────────────────────────────── */
+.fc-popover {
+	@apply bg-card rounded-xl shadow-lg border border-border z-50 max-w-sm !important;
+}
+
+.fc-popover-header {
+	@apply rounded-t-xl px-3 py-2 font-semibold text-xs text-muted-foreground uppercase tracking-wider;
+	background-color: hsl(var(--secondary) / 0.5);
+}
+
+.fc-popover-body {
+	@apply bg-card rounded-b-xl p-1.5;
+}
+
+/* ─── Scrollgrid Fixes ────────────────────────────────────── */
+.fc .fc-scrollgrid td:last-of-type {
+	border-right: none;
+}
+
+.fc .fc-scrollgrid tr:last-child td {
+	border-bottom: none;
+}
+
+.fc .fc-daygrid-day-frame {
+	padding: 0.25rem;
+	min-height: 76px;
+}
+
+/* ─── Resource Timeline ───────────────────────────────────── */
+.fc .fc-datagrid-cell-main {
+	font-size: 0.8125rem;
+	font-weight: 500;
+}
+
+.fc .fc-datagrid-cell {
+	padding: 8px 12px;
+}
+
+/* ─── Dark Mode Base ──────────────────────────────────────── */
+.dark .fc .fc-event {
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important;
+}
+
+.fc-sticky {
+	color: hsl(var(--foreground));
+}
+
+/* ─── Mobile ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+	.fc .fc-toolbar {
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+		padding: 0.5rem 0 0.875rem;
+	}
+
+	.fc .fc-toolbar-chunk {
+		display: flex;
+		gap: 0.375rem;
+		justify-content: center;
+	}
+
+	.fc .fc-button {
+		padding: 0 0.5rem;
+		font-size: 0.75rem;
+		height: 1.75rem;
+	}
+
+	.fc .fc-toolbar-title {
+		font-size: 0.9375rem;
+	}
+}
+
+/* ─── Hide license message ────────────────────────────────── */
+.fc-license-message {
+	display: none !important;
+}

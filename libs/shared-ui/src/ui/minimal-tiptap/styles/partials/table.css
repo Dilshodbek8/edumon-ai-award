@@ -1,0 +1,64 @@
+.minimal-tiptap-editor table {
+	border-collapse: collapse;
+	margin: 0;
+	overflow: hidden;
+	width: 100%;
+	font-size: 14px;
+	table-layout: fixed;
+}
+
+.minimal-tiptap-editor td,
+.minimal-tiptap-editor th {
+	border: 1px solid var(--mt-pre-border);
+	box-sizing: border-box;
+	min-width: 1em;
+	padding: 6px;
+	position: relative;
+	vertical-align: top;
+}
+
+.minimal-tiptap-editor .selectedCell {
+	position: relative;
+}
+
+.minimal-tiptap-editor .selectedCell * {
+	position: relative;
+	z-index: 3;
+}
+
+.minimal-tiptap-editor td > *:not(:where(*)),
+.minimal-tiptap-editor th > *:not(:where(*)) {
+	margin-bottom: 0;
+}
+
+.minimal-tiptap-editor th {
+	background-color: var(--mt-pre-background);
+	text-align: left;
+	font-size: 14px;
+}
+
+.minimal-tiptap-editor .selectedCell:after {
+	background: hsl(var(--primary) / 0.15);
+	content: "";
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	pointer-events: none;
+	position: absolute;
+	z-index: 1;
+}
+
+.minimal-tiptap-editor .column-resize-handle {
+	background-color: hsl(var(--primary));
+	bottom: -1px;
+	pointer-events: none;
+	position: absolute;
+	right: -1px;
+	top: 0;
+	width: 2px;
+}
+
+.minimal-tiptap-editor {
+	background: transparent !important;
+}

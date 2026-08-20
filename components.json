@@ -1,0 +1,16 @@
+{
+	"$schema": "https://ui.shadcn.com/schema.json",
+	"style": "default",
+	"rsc": false,
+	"tsx": true,
+	"tailwind": {
+		"config": "libs/shared-ui/tailwind.config.js",
+		"css": "apps/user-dashboard/src/styles.css",
+		"baseColor": "primary",
+		"cssVariables": true
+	},
+	"aliases": {
+		"components": "libs/shared-ui/src",
+		"utils": "libs/shared-ui/lib/utils"
+	}
+}

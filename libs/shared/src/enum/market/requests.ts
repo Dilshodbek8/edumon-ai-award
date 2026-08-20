@@ -1,0 +1,6 @@
+export enum ProductRequestStatusEnum {
+	IN_PROCESS = 'IN_PROCESS',
+	ACCEPTED = 'ACCEPTED',
+	REJECTED = 'REJECTED',
+	DELIVERED = 'DELIVERED',
+}

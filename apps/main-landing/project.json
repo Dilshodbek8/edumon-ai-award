@@ -1,0 +1,17 @@
+{
+	"name": "main-landing",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "apps/main-landing",
+	"projectType": "application",
+	"tags": [],
+	"// targets": "to see all targets run: nx show project main-landing --web",
+	"targets": {
+		"i18n:parse": {
+			"executor": "nx:run-commands",
+			"options": {
+				"commands": ["i18next 'src/**/*.{js,jsx,ts,tsx,hbs}' [-oc]"],
+				"cwd": "apps/main-landing"
+			}
+		}
+	}
+}

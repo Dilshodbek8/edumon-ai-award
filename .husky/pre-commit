@@ -1,0 +1,33 @@
+RED=$(tput setaf 1)
+
+# Type check
+yarn type:check
+typecheck_exit_code=$?
+if [ $typecheck_exit_code -ne 0 ]; then
+  echo "${RED}Type check failed. Please fix the issues."
+  exit 1
+fi
+
+# Lint write
+yarn lint:write
+lintwrite_exit_code=$?
+if [ $lintwrite_exit_code -ne 0 ]; then
+  echo "${RED}Lint write failed. Please fix the issues."
+  exit 1
+fi
+
+# Lint check
+yarn lint:check
+lintcheck_exit_code=$?
+if [ $lintcheck_exit_code -ne 0 ]; then
+  echo "${RED}Lint check failed. Please fix the issues."
+  exit 1
+fi
+
+# Format write
+yarn format:write
+formatwrite_exit_code=$?
+if [ $formatwrite_exit_code -ne 0 ]; then
+  echo "${RED} Format write failed. Please fix the issues."
+  exit 1
+fi

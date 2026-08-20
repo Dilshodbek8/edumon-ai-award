@@ -1,0 +1,79 @@
+{
+	"version": "0.2",
+	"languageSettings": [
+		{
+			"languageId": "uz",
+			"allowCompoundWords": true,
+			"locale": "uz",
+			"name": "Uzbek"
+		},
+		{
+			"languageId": "ru",
+			"allowCompoundWords": true,
+			"locale": "ru",
+			"name": "Russian"
+		},
+		{
+			"languageId": "en",
+			"allowCompoundWords": true,
+			"locale": "en",
+			"name": "English"
+		}
+	],
+	"allowCompoundWords": true,
+	"enabled": true,
+	"ignoreRegExpList": ["^[a-fA-F0-9]{40}$"],
+	"description": "Settings for cspell",
+	"flagWords": [
+		"TODO",
+		"FIXME",
+		"BUG",
+		"HACK",
+		"NOTE",
+		"NB",
+		"OPTIMIZE",
+		"REVIEW",
+		"TASK",
+		"IDEA"
+	],
+	"enabledFileTypes": {
+		"plaintext": true,
+		"javascript": true,
+		"javascriptreact": true,
+		"json": true,
+		"markdown": true,
+		"typescript": true,
+		"typescriptreact": true,
+		"html": true,
+		"css": true,
+		"yaml": true,
+		"xml": true,
+		"powershell": true
+	},
+	"enableGlobDot": false,
+	"words": [
+		"Biriktirilgan",
+		"Biriktirilmagan",
+		"Edumon",
+		"Eskiz",
+		"EXNESS",
+		"Familiya",
+		"Familyasi",
+		"FIXME",
+		"Geologica",
+		"Ismi",
+		"Majburiy",
+		"nums",
+		"Resurs",
+		"Resurslar",
+		"shiki",
+		"Subsription",
+		"Telefon",
+		"TODO",
+		"menyu",
+		"menyular",
+		"ro'yxati"
+	],
+	"ignorePaths": ["node_modules", "build", "dist", "env", ".next"],
+	"dictionaries": ["typescript", "node", "html", "uzbek"]
+}

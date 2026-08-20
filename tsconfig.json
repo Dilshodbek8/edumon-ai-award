@@ -1,0 +1,25 @@
+{
+	"compilerOptions": {
+		"baseUrl": ".",
+		"resolveJsonModule": true,
+		"paths": {
+			"@/*": ["./*"]
+		},
+		"jsx": "react-jsx",
+		"strict": true,
+		"skipLibCheck": true
+	},
+	"exclude": ["node_modules", "tmp", "dist"],
+	"include": [
+		"apps/**/*.ts",
+		"apps/**/*.tsx",
+		"libs/**/*.ts",
+		"libs/**/*.tsx",
+		"vite-env.d.ts"
+	],
+	"ts-node": {
+		"compilerOptions": {
+			"module": "commonjs"
+		}
+	}
+}

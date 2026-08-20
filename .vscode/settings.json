@@ -1,0 +1,19 @@
+{
+	"editor.codeActionsOnSave": {
+		"source.fixAll": "always",
+		"source.sortImports": "always",
+		"source.fixAll.eslint": "explicit"
+	},
+	"cSpell.words": [
+		"DatePicker",
+		"EDUMON",
+		"hookform",
+		"LeisureDays",
+		"lucide",
+		"Shadcn",
+		"tanstack",
+		"toastify",
+		"TODO"
+	],
+	"nxConsole.generateAiAgentRules": true
+}

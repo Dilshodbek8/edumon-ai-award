@@ -1,0 +1,318 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--background: 0 0% 100%;
+		--foreground: 224 71.4% 4.1%;
+		--card: 0 0% 100%;
+		--card-foreground: 224 71.4% 4.1%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 224 71.4% 4.1%;
+		--primary: 262.1 83.3% 57.8%;
+		--primary-foreground: 210 20% 98%;
+		--secondary: 220 14.3% 95.9%;
+		--secondary-foreground: 220.9 39.3% 11%;
+		--muted: 220 14.3% 95.9%;
+		--muted-foreground: 220 8.9% 46.1%;
+		--accent: 220 14.3% 95.9%;
+		--accent-foreground: 220.9 39.3% 11%;
+		--destructive: 0 84.2% 60.2%;
+		--destructive-foreground: 210 20% 98%;
+		--border: 220 13% 91%;
+		--input: 220 13% 91%;
+		--ring: 262.1 83.3% 57.8%;
+		--radius: 0.9rem;
+		--chart-1: 12 76% 61%;
+		--chart-2: 173 58% 39%;
+		--layout-background: 150 0% 97%;
+		--chart-3: 197 37% 24%;
+		--chart-4: 43 74% 66%;
+		--chart-5: 27 87% 67%;
+		--brand: 262.1 83.3% 57.8%;
+		--brand-foreground: 210 20% 98%;
+	}
+
+	.dark {
+		--layout-background: 230 40% 10%;
+		--background: 220 45% 7%;
+		--foreground: 210 20% 98%;
+		--card: 224 71.4% 4.1%;
+		--card-foreground: 210 20% 98%;
+		--popover: 224 71.4% 4.1%;
+		--popover-foreground: 210 20% 98%;
+		--primary: 263.4 70% 50.4%;
+		--primary-foreground: 210 20% 98%;
+		--secondary-foreground: 210 20% 98%;
+		--muted: 215 25% 16.9%;
+		--secondary: 215 27.9% 20%;
+		--accent: 215 30% 24%;
+		--muted-foreground: 217.9 10.6% 64.9%;
+		--accent-foreground: 210 20% 98%;
+		--destructive: 0 62.8% 30.6%;
+		--destructive-foreground: 210 20% 98%;
+		--input: 215 27.9% 16.9%;
+		--border: 215 27.9% 16.9%;
+		--ring: 263.4 70% 50.4%;
+		--chart-1: 220 70% 50%;
+		--chart-2: 160 60% 45%;
+		--chart-3: 30 80% 55%;
+		--chart-4: 280 65% 60%;
+		--chart-5: 340 75% 55%;
+		--brand: 265 80% 50%;
+		--brand-foreground: 210 20% 98%;
+	}
+
+	* {
+		@apply border-border;
+		box-sizing: border-box;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	:focus-visible {
+		outline: 2px solid hsl(var(--ring));
+		outline-offset: 2px;
+	}
+
+	body {
+		@apply bg-background text-foreground !pointer-events-auto;
+		font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+		font-feature-settings:
+			"kern" 1,
+			"liga" 1,
+			"calt" 1,
+			"ss01" 1,
+			"cv11" 1;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		font-synthesis: none;
+		letter-spacing: -0.005em;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: var(--font-display), ui-serif, Georgia, serif;
+		font-feature-settings:
+			"kern" 1,
+			"liga" 1,
+			"calt" 1,
+			"ss01" 1;
+		font-optical-sizing: auto;
+		letter-spacing: -0.022em;
+		line-height: 1.04;
+	}
+
+	h1 {
+		font-weight: 500;
+		font-variation-settings:
+			"opsz" 144,
+			"SOFT" 30;
+	}
+
+	h2 {
+		font-weight: 500;
+		font-variation-settings:
+			"opsz" 96,
+			"SOFT" 50;
+		letter-spacing: -0.018em;
+		line-height: 1.08;
+	}
+
+	h3,
+	h4 {
+		font-weight: 500;
+		font-variation-settings:
+			"opsz" 36,
+			"SOFT" 60;
+		letter-spacing: -0.012em;
+		line-height: 1.18;
+	}
+
+	/* Utility shells (book-demo, complete-steps, etc.) — keep headings sans
+	   so form labels and stat captions don't render as marketing serif. */
+	.utility-shell h1,
+	.utility-shell h2,
+	.utility-shell h3,
+	.utility-shell h4 {
+		font-family:
+			var(--font-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+			sans-serif;
+		font-feature-settings:
+			"kern" 1,
+			"liga" 1;
+		font-variation-settings: normal;
+		letter-spacing: -0.005em;
+		line-height: 1.3;
+	}
+
+	/* Form controls don't inherit the body font by default. Text elements
+	   (p/li/span/a) inherit instead — a bare rule on them would override the
+	   display font inside h1–h3 (the hero headline is split into spans for
+	   the word-reveal animation and must stay serif). */
+	button,
+	input,
+	textarea,
+	select {
+		font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+	}
+}
+
+@media only screen and (min-width: 1024px) and (max-width: 1366px) and (
+		orientation: portrait
+	) {
+	body {
+		font-size: 16px;
+	}
+}
+
+@media only screen and (min-width: 1366px) and (max-width: 2048px) and (
+		orientation: landscape
+	) {
+	body {
+		font-size: 18px;
+	}
+}
+
+@layer utilities {
+	/* Chrome, Safari, and Opera */
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+
+	.no-scrollbar {
+		-ms-overflow-style: none; /* IE and Edge */
+		scrollbar-width: none; /* Firefox */
+	}
+
+	.hide-password-toggle::-ms-reveal,
+	.hide-password-toggle::-ms-clear {
+		visibility: hidden;
+		pointer-events: none;
+		display: none;
+	}
+
+	.font-display {
+		font-family: var(--font-display), ui-serif, Georgia, serif;
+		font-feature-settings:
+			"kern" 1,
+			"liga" 1,
+			"calt" 1,
+			"ss01" 1;
+		font-optical-sizing: auto;
+	}
+
+	.font-display-italic {
+		font-family: var(--font-display), ui-serif, Georgia, serif;
+		font-style: italic;
+		font-variation-settings:
+			"opsz" 144,
+			"SOFT" 100;
+	}
+
+	.tabular-nums {
+		font-variant-numeric: tabular-nums;
+		font-feature-settings:
+			"tnum" 1,
+			"lnum" 1,
+			"kern" 1;
+	}
+
+	.nav-link {
+		position: relative;
+		display: inline-flex;
+		align-items: baseline;
+		font-family: var(--font-display), ui-serif, Georgia, serif;
+		font-feature-settings:
+			"kern" 1,
+			"liga" 1,
+			"calt" 1,
+			"ss01" 1;
+		font-optical-sizing: auto;
+		font-variation-settings:
+			"opsz" 24,
+			"SOFT" 60;
+		font-size: 17.5px;
+		line-height: 1;
+		letter-spacing: -0.012em;
+		font-weight: 500;
+		color: hsl(var(--foreground) / 0.78);
+		transition:
+			color 200ms ease,
+			font-style 200ms ease,
+			letter-spacing 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.nav-link::after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		bottom: -6px;
+		height: 1.25px;
+		width: 0;
+		background: hsl(var(--foreground));
+		transition:
+			width 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+			left 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+			background-color 200ms ease;
+	}
+
+	.nav-link:hover {
+		color: hsl(var(--foreground));
+		font-style: italic;
+		font-variation-settings:
+			"opsz" 24,
+			"SOFT" 100;
+	}
+
+	.nav-link:hover::after {
+		width: 100%;
+		left: 0;
+	}
+
+	.nav-link[data-active="true"] {
+		color: hsl(var(--foreground));
+	}
+
+	.nav-link[data-active="true"]::after {
+		width: 100%;
+		left: 0;
+		background: hsl(var(--primary));
+	}
+}
+
+@keyframes marquee-loop {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.animate-marquee-loop {
+	animation: marquee-loop var(--duration, 30s) linear infinite;
+}
+
+::-webkit-scrollbar {
+	@apply w-2.5 h-2.5;
+}
+
+::-webkit-scrollbar-track {
+	@apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	@apply rounded-full bg-border border border-transparent border-solid bg-clip-padding;
+}

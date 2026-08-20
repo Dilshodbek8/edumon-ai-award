@@ -1,0 +1,15 @@
+# Keep the build context lean and avoid shipping host artifacts into the image.
+# (COPY . . in apps/main-landing/Dockerfile would otherwise pull these in.)
+**/node_modules
+**/.next
+**/dist
+.git
+.github
+.nx
+.yarn/cache
+.yarn/install-state.gz
+**/*.log
+**/.DS_Store
+coverage
+docs
+**/storybook-static

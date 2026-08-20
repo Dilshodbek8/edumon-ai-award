@@ -1,0 +1,14 @@
+export enum UserInfoEnum {
+	USER = 'USER',
+	ADMINISTRATION = 'ADMINISTRATION',
+	STUDENT = 'STUDENT',
+	MODERATOR = 'MODERATOR',
+	PARENT = 'PARENT',
+}
+
+export enum UserAccessLevelEnum {
+	SUPER_ADMIN = 'SUPER_ADMIN',
+	VIRTUAL_USER = 'VIRTUAL_USER',
+	STUDENT = 'STUDENT',
+	PARENT = 'PARENT',
+}

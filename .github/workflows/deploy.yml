@@ -1,0 +1,140 @@
+name: Build and Deploy main-landing
+
+# Mirrors the esm-back pipeline:
+#   1. build  — GitHub-hosted runner builds the Next.js image -> ghcr.io
+#   2. deploy — self-hosted runner ON the EC2 pulls the image and rolls the
+#               single-service landing stack onto esm-back's shared network.
+#
+# The shared nginx (esm-back) proxies edumon.uz/ -> main-landing:3000.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/main-landing/**'
+      - 'libs/**'
+      - 'docker-compose.landing.yml'
+      - '.github/workflows/deploy.yml'
+      - 'package.json'
+      - 'yarn.lock'
+  workflow_dispatch:
+
+concurrency:
+  group: ec2-deploy-landing
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: albison-corp/ems-front
+
+jobs:
+  build:
+    name: Build & Push
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image_tag: ${{ steps.tag.outputs.value }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compute image tag (short SHA)
+        id: tag
+        env:
+          FULL_SHA: ${{ github.sha }}
+        run: echo "value=${FULL_SHA:0:8}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: apps/main-landing/Dockerfile
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.value }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+          # NEXT_PUBLIC_* are inlined into the client bundle. Sourced from repo
+          # Actions variables; fall back to prod defaults if unset.
+          build-args: |
+            NEXT_PUBLIC_BASE_URL=${{ vars.NEXT_PUBLIC_BASE_URL || 'https://edumon.uz' }}
+            NEXT_PUBLIC_SOCKET_URL=${{ vars.NEXT_PUBLIC_SOCKET_URL || 'https://edumon.uz' }}
+            NEXT_PUBLIC_ENVIRONMENT=${{ vars.NEXT_PUBLIC_ENVIRONMENT || 'production' }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: [self-hosted, landing]
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR (for image pull)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_ACTOR: ${{ github.actor }}
+        run: echo "$GH_TOKEN" | docker login "${{ env.REGISTRY }}" -u "$GH_ACTOR" --password-stdin
+
+      - name: Pull image + roll the landing stack
+        env:
+          LANDING_IMAGE_TAG: ${{ needs.build.outputs.image_tag }}
+        run: |
+          set -euo pipefail
+          docker compose -f docker-compose.landing.yml pull --quiet
+          docker compose -f docker-compose.landing.yml up -d --remove-orphans
+          docker image prune -f >/dev/null || true
+
+      - name: Smoke test — container health
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 18); do
+            status="$(docker inspect --format '{{.State.Health.Status}}' esm-main-landing 2>/dev/null || echo missing)"
+            echo "Attempt $i/18: health=$status"
+            if [ "$status" = "healthy" ]; then
+              echo "main-landing is healthy."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::main-landing did not become healthy in time."
+          docker compose -f docker-compose.landing.yml ps
+          docker compose -f docker-compose.landing.yml logs --tail=100 main-landing
+          exit 1
+
+      - name: Deployment summary
+        if: always()
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+          IMAGE_TAG: ${{ needs.build.outputs.image_tag }}
+        run: |
+          {
+            echo "## main-landing deployment"
+            echo
+            echo "**Commit:** \`$COMMIT_SHA\`"
+            echo "**Image:** \`ghcr.io/albison-corp/ems-front:$IMAGE_TAG\`"
+            echo
+            echo '```'
+            docker compose -f docker-compose.landing.yml ps
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

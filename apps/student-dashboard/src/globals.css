@@ -1,0 +1,403 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--background: 0 0% 100%;
+		--foreground: 224 71.4% 4.1%;
+		--card: 0 0% 100%;
+		--card-foreground: 224 71.4% 4.1%;
+		--popover: 0 0% 100%;
+		--popover-foreground: 224 71.4% 4.1%;
+		--primary: 262.1 83.3% 57.8%;
+		--primary-foreground: 210 20% 98%;
+		--secondary-foreground: 220.9 39.3% 11%;
+		--muted: 240 4.8% 95.9%;
+		--secondary: 240 4.8% 95.9%;
+		--accent: 240 4.8% 95.9%;
+		--muted-foreground: 220 8.9% 46.1%;
+		--accent-foreground: 220.9 39.3% 11%;
+		--destructive: 0 84.2% 60.2%;
+		--destructive-foreground: 210 20% 98%;
+		--border: 220 13% 91%;
+		--input: 220 13% 91%;
+		--ring: 262.1 83.3% 57.8%;
+		--radius: 0.65rem;
+		--layout-background: 150 0% 97%;
+		--chart-1: 258 80% 60%;
+		--chart-2: 262 70% 65%;
+		--chart-3: 265 60% 70%;
+		--chart-4: 270 55% 75%;
+		--chart-5: 275 50% 80%;
+		--veil: 210 14% 98%;
+		--vibrant-orange: 34 94% 30%;
+		--levender: 267.69 95.12% 91.96%;
+		--breadcrumb-inactive: 216 23.81% 95.88%;
+	}
+
+	.dark {
+		--breadcrumb-inactive: 216 23.81% 95.88%;
+		--layout-background: 230 40% 10%;
+		--background: 220 45% 7%;
+		--foreground: 210 20% 98%;
+		--levender: 267.69 95.12% 91.96%;
+		--veil: 220 30% 18%;
+		--card: 224 71.4% 4.1%;
+		--vibrant-orange: 34 94% 30%;
+		--card-foreground: 210 20% 98%;
+		--popover: 224 71.4% 4.1%;
+		--popover-foreground: 210 20% 98%;
+		--primary: 263.4 70% 50.4%;
+		--primary-foreground: 210 20% 98%;
+		--secondary: 215 27.9% 16.9%;
+		--secondary-foreground: 210 20% 98%;
+		--muted: 215 27.9% 16.9%;
+		--muted-foreground: 217.9 10.6% 64.9%;
+		--accent: 215 27.9% 16.9%;
+		--accent-foreground: 210 20% 98%;
+		--destructive: 0 62.8% 30.6%;
+		--destructive-foreground: 210 20% 98%;
+		--input: 215 27.9% 16.9%;
+		--border: 215 27.9% 16.9%;
+		--ring: 263.4 70% 50.4%;
+		--chart-1: 258 100% 70%;
+		--chart-2: 262 95% 75%;
+		--chart-3: 265 90% 80%;
+		--chart-4: 270 85% 85%;
+		--chart-5: 275 80% 88%;
+	}
+
+	* {
+		@apply border-border;
+		outline: none;
+		font-family:
+			"IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+			Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+	}
+
+	body {
+		@apply bg-background text-foreground !pointer-events-auto;
+	}
+}
+
+@layer utilities {
+	/* Chrome, Safari and Opera */
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+
+	.no-scrollbar {
+		-ms-overflow-style: none; /* IE and Edge */
+		scrollbar-width: none; /* Firefox */
+	}
+
+	.hide-password-toggle::-ms-reveal,
+	.hide-password-toggle::-ms-clear {
+		visibility: hidden;
+		pointer-events: none;
+		display: none;
+	}
+}
+
+/* For Chrome and Safari */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+/* For Internet Explorer */
+input[type="search"]::-ms-clear,
+input[type="search"]::-ms-reveal {
+	display: none;
+	width: 0;
+	height: 0;
+}
+
+::-webkit-scrollbar {
+	@apply w-2.5 h-2.5;
+}
+
+::-webkit-scrollbar-track {
+	@apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	@apply rounded-full bg-border border border-transparent border-solid bg-clip-padding;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   Mobile-first foundation — Telegram Mini App / PWA
+   Safe-area insets are published from the Telegram WebApp SDK at runtime
+   via syncSafeAreaToCSS() in main-layout.tsx (--tg-safe-*). For non-
+   Telegram contexts (regular browser / PWA) we fall back to the CSS
+   `env(safe-area-inset-*)` values, which iOS/Android browsers populate
+   when the viewport has `viewport-fit=cover` (set in index.html).
+   The `max()` keeps both signals honored — Telegram wins when bigger,
+   the browser env wins when Telegram says 0. Zero on desktop.
+   ───────────────────────────────────────────────────────────────────── */
+:root {
+	--tg-safe-top: 0px;
+	--tg-safe-right: 0px;
+	--tg-safe-bottom: 0px;
+	--tg-safe-left: 0px;
+	--safe-top: max(var(--tg-safe-top), env(safe-area-inset-top, 0px));
+	--safe-right: max(var(--tg-safe-right), env(safe-area-inset-right, 0px));
+	--safe-bottom: max(var(--tg-safe-bottom), env(safe-area-inset-bottom, 0px));
+	--safe-left: max(var(--tg-safe-left), env(safe-area-inset-left, 0px));
+	/* Bottom-tabs is a floating pill that hovers above the screen bottom.
+	   --tab-bar-h is the pill's own height; --tab-bar-gap is the air below
+	   the pill (in addition to --safe-bottom). Content padding-bottom adds
+	   another 8 px of breathing room above the pill. */
+	--tab-bar-h: 60px;
+	--tab-bar-gap: 12px;
+	--mobile-content-bottom: calc(
+		var(--tab-bar-h) +
+		var(--tab-bar-gap) +
+		var(--safe-bottom) +
+		8px
+	);
+}
+
+/* Reach helpers — `tap-44` enforces Apple/Android-friendly tap targets;
+   `edge-pad` is the canonical horizontal page padding. */
+.tap-44 {
+	min-height: 44px;
+	min-width: 44px;
+}
+
+.edge-pad {
+	padding-left: 16px;
+	padding-right: 16px;
+}
+@media (min-width: 768px) {
+	.edge-pad {
+		padding-left: 28px;
+		padding-right: 28px;
+	}
+}
+@media (min-width: 1024px) {
+	.edge-pad {
+		padding-left: 36px;
+		padding-right: 36px;
+	}
+}
+
+/* Hide the horizontal scrollbar on the bottom-tabs pill scroller.
+   Firefox + IE handled inline via scrollbar-width/msOverflowStyle;
+   WebKit needs a real selector rule. */
+.tab-bar-scroller::-webkit-scrollbar {
+	display: none;
+}
+
+/* Scrollable rail with snap stops — used by horizontal day/chip rows.
+   `overscroll-behavior` keeps the parent vertical scroll from being
+   hijacked by a horizontal swipe at the edges. */
+.snap-rail {
+	scroll-snap-type: x mandatory;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+.snap-rail::-webkit-scrollbar {
+	display: none;
+}
+.snap-rail > * {
+	scroll-snap-align: start;
+}
+
+/* Pulse for unread/attention dots — used on the notification bell badge
+   when there's at least one unread notification. Stops animating with
+   prefers-reduced-motion. */
+@keyframes pulse-soft {
+	0%,
+	100% {
+		opacity: 0.6;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.18);
+	}
+}
+.pulse-soft {
+	animation: pulse-soft 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+	.pulse-soft {
+		animation: none;
+		opacity: 1;
+	}
+}
+
+/* ────────────────────────────────────────────────────────
+   Auth brand panel — "Editorial ink"
+   Deep violet-black aside beside the sign-in form. Self-contained
+   under `.auth-aside`; intrinsically dark, so it reads the same
+   in both light and dark site themes. Mirrors user-dashboard.
+   ──────────────────────────────────────────────────────── */
+.auth-aside {
+	background:
+		radial-gradient(
+			125% 125% at 88% -12%,
+			hsl(262 83% 58% / 0.32),
+			transparent 55%
+		),
+		radial-gradient(
+			95% 95% at -12% 112%,
+			hsl(286 72% 52% / 0.22),
+			transparent 55%
+		), linear-gradient(158deg, #0e0a1c 0%, #0a0713 58%, #070510 100%);
+	color: #ece9f6;
+	isolation: isolate;
+}
+
+.auth-aside__grid {
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(hsl(0 0% 100% / 0.055) 1px, transparent 1px),
+		linear-gradient(90deg, hsl(0 0% 100% / 0.055) 1px, transparent 1px);
+	background-size: 54px 54px;
+	-webkit-mask: radial-gradient(circle at 52% 38%, #000 28%, transparent 82%);
+	mask: radial-gradient(circle at 52% 38%, #000 28%, transparent 82%);
+	pointer-events: none;
+}
+
+.auth-aside__glow {
+	position: absolute;
+	top: -18%;
+	right: -22%;
+	width: 60%;
+	height: 60%;
+	border-radius: 9999px;
+	background: radial-gradient(circle, hsl(262 90% 62% / 0.45), transparent 68%);
+	filter: blur(36px);
+	animation: auth-float 11s ease-in-out infinite;
+	pointer-events: none;
+}
+
+.auth-aside__grain {
+	position: absolute;
+	inset: 0;
+	opacity: 0.05;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	pointer-events: none;
+}
+
+.auth-display {
+	font-family: "Fraunces", Georgia, "Times New Roman", serif;
+	font-optical-sizing: auto;
+	letter-spacing: -0.018em;
+	line-height: 0.98;
+}
+
+.auth-aside__eyebrow {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.26em;
+	text-transform: uppercase;
+	color: hsl(266 60% 82% / 0.75);
+}
+
+.auth-aside__dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 9999px;
+	background: #c4b5fd;
+	box-shadow: 0 0 0 4px hsl(262 83% 58% / 0.22);
+	animation: auth-pulse 2.4s ease-in-out infinite;
+}
+
+.auth-aside__check {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	flex-shrink: 0;
+	border-radius: 9px;
+	color: #d6ccff;
+	background: hsl(262 83% 58% / 0.16);
+	border: 1px solid hsl(262 83% 58% / 0.28);
+}
+
+.auth-aside__check svg {
+	width: 15px;
+	height: 15px;
+}
+
+.auth-rise {
+	opacity: 0;
+	animation: auth-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes auth-rise {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes auth-float {
+	0%,
+	100% {
+		transform: translate(0, 0) scale(1);
+	}
+	50% {
+		transform: translate(-3%, 5%) scale(1.06);
+	}
+}
+
+@keyframes auth-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 4px hsl(262 83% 58% / 0.22);
+	}
+	50% {
+		box-shadow: 0 0 0 9px hsl(262 83% 58% / 0.05);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.auth-rise,
+	.auth-aside__glow,
+	.auth-aside__dot {
+		animation: none;
+	}
+	.auth-rise {
+		opacity: 1;
+	}
+}
+
+/* "Lexicon" (Vocabulary) — staggered editorial reveal for cards/word entries. */
+@keyframes vocab-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.vocab-reveal {
+	opacity: 0;
+	animation: vocab-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vocab-reveal {
+		animation: none;
+		opacity: 1;
+	}
+}

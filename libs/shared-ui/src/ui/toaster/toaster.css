@@ -1,0 +1,28 @@
+.Toastify__toast {
+	border-radius: calc(var(--radius) - 2px);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	box-shadow: var(--shadow-md);
+	color: hsl(var(--foreground));
+	font-weight: 400;
+	@apply font-sans;
+}
+
+.Toastify__toast-theme--light {
+	background: hsl(var(--background));
+	border: 1px solid hsl(var(--border));
+	color: hsl(var(--foreground));
+}
+
+.Toastify__toast-theme--dark {
+	background: hsl(var(--background));
+	border: 1px solid hsl(var(--border));
+}
+
+.Toastify__progress-bar {
+	height: 2px;
+}
+
+.Toastify__close-button {
+	@apply text-foreground;
+}

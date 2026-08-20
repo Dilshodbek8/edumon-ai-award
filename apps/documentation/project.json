@@ -1,0 +1,17 @@
+{
+	"name": "documentation",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "apps/documentation/src",
+	"projectType": "application",
+	"tags": [],
+	"// targets": "to see all targets run: nx show project documentation --web",
+	"targets": {
+		"i18n:parse": {
+			"executor": "nx:run-commands",
+			"options": {
+				"commands": ["i18next 'src/**/*.{js,jsx,ts,tsx,hbs}' [-oc]"],
+				"cwd": "apps/documentation"
+			}
+		}
+	}
+}

@@ -1,0 +1,43 @@
+# =============================================================================
+# main-landing (Next.js) — runs on the production EC2 alongside the esm-back
+# stack. It joins esm-back's external bridge network so the shared nginx can
+# proxy edumon.uz/ -> main-landing:3000.
+#
+# Bring up:  LANDING_IMAGE_TAG=<sha> docker compose -f docker-compose.landing.yml up -d
+# =============================================================================
+
+services:
+  main-landing:
+    image: ghcr.io/albison-corp/ems-front:${LANDING_IMAGE_TAG:-latest}
+    container_name: esm-main-landing
+    # Internal-only; nginx (in the esm-back stack) reaches it by container name.
+    expose:
+      - '3000'
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    networks:
+      - esm_network
+    restart: unless-stopped
+    healthcheck:
+      # `node` (no wget/curl in the image). Any <500 response = up.
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://localhost:3000',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+networks:
+  # Created by the esm-back stack (docker compose project "esm-back").
+  esm_network:
+    external: true
+    name: esm-back_esm_network

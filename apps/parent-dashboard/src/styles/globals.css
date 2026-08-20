@@ -1,0 +1,430 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root,
+	html.dark {
+		/* Dark — glassmorphic violet, unchanged */
+		--bg-grad: radial-gradient(at 20% 0%, #1a1530 0%, #0d0c14 45%, #08070d 100%);
+		--bg-base: #08070d;
+		--surface: rgba(255, 255, 255, 0.04);
+		--surface-2: rgba(255, 255, 255, 0.06);
+		--surface-3: rgba(255, 255, 255, 0.03);
+		--surface-hover: rgba(255, 255, 255, 0.08);
+		--hairline: rgba(255, 255, 255, 0.08);
+		--hairline-strong: rgba(255, 255, 255, 0.12);
+		--ink: #f4f3f7;
+		--ink-2: #9f9cb0;
+		/* Bumped from #5a5567 (~3.4:1) to pass WCAG AA on the near-black
+		   background. Mirrors the light-theme muted lightness. */
+		--muted: #8a8499;
+		--neon: #855cd9;
+		--neon-glow: rgba(133, 92, 217, 0.45);
+		--neon-soft: rgba(133, 92, 217, 0.1);
+		--neon-soft-2: rgba(133, 92, 217, 0.14);
+		--neon-soft-3: rgba(133, 92, 217, 0.18);
+		--neon-border: rgba(133, 92, 217, 0.25);
+		--neon-border-strong: rgba(133, 92, 217, 0.35);
+		--neon-ink: #ffffff;
+		--lavender: #b8a6f3;
+		--warm: #e0a07a; /* peach accent — used in light, defined here for parity */
+		--success: #5dd0b5;
+		--warn: #f2b85c;
+		--danger: #f26d78;
+		--danger-soft: rgba(242, 109, 120, 0.14);
+		--danger-border: rgba(242, 109, 120, 0.3);
+		--sidebar-bg: rgba(8, 9, 12, 0.55);
+		--header-bg: rgba(8, 9, 12, 0.65);
+		--bottom-tabs-bg: rgba(8, 9, 12, 0.85);
+		--dropdown-bg: rgba(20, 18, 28, 0.95);
+		--tab-bar-shadow:
+			0 18px 40px -12px rgba(0, 0, 0, 0.55), 0 6px 14px -6px rgba(0, 0, 0, 0.35),
+			inset 0 1px 0 rgba(255, 255, 255, 0.04);
+		--card-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+		--dropdown-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+		--gradient-fade: rgba(20, 22, 28, 0.55); /* dark fade end-stop */
+		--scrollbar-thumb: rgba(255, 255, 255, 0.08);
+		--scrollbar-thumb-hover: rgba(255, 255, 255, 0.14);
+	}
+
+	html.light {
+		/* Light — editorial cream paper. Warm ivory base, real card depth,
+		   charcoal-violet ink, terracotta as a warmth accent. Not a
+		   washed-out violet-on-white SaaS look. */
+		--bg-grad:
+			radial-gradient(at 12% -10%, #f3e6d6 0%, transparent 35%),
+			radial-gradient(at 88% 110%, #efe4f1 0%, transparent 40%),
+			linear-gradient(180deg, #fbf6ed 0%, #f8f3ea 100%);
+		--bg-base: #fbf6ed;
+
+		/* Cards are paper — true white pops against the cream bg with shadow.
+		   Surface-3 is the inset / sub-panel within a card. */
+		--surface: #ffffff;
+		--surface-2: #fffdf8;
+		--surface-3: rgba(28, 22, 50, 0.035);
+		--surface-hover: rgba(28, 22, 50, 0.05);
+
+		/* Charcoal-violet hairlines, warmer than pure neutral */
+		--hairline: rgba(28, 22, 50, 0.09);
+		--hairline-strong: rgba(28, 22, 50, 0.16);
+
+		--ink: #1c1632;
+		--ink-2: #564f6e;
+		--muted: #8b8499;
+
+		--neon: #5a32b8;
+		--neon-glow: rgba(90, 50, 184, 0.22);
+		--neon-soft: rgba(90, 50, 184, 0.06);
+		--neon-soft-2: rgba(90, 50, 184, 0.1);
+		--neon-soft-3: rgba(90, 50, 184, 0.14);
+		--neon-border: rgba(90, 50, 184, 0.22);
+		--neon-border-strong: rgba(90, 50, 184, 0.4);
+		--neon-ink: #ffffff;
+		--lavender: #8266dd;
+
+		/* Terracotta accent — adds warmth, used in danger highlights */
+		--warm: #c66b4d;
+
+		/* Status hues retuned for cream backdrop */
+		--success: #1e8e74;
+		--warn: #b97520;
+		--danger: #b73d49;
+		--danger-soft: rgba(183, 61, 73, 0.09);
+		--danger-border: rgba(183, 61, 73, 0.28);
+
+		--sidebar-bg: rgba(252, 247, 238, 0.82);
+		--header-bg: rgba(252, 247, 238, 0.84);
+		--bottom-tabs-bg: rgba(252, 247, 238, 0.94);
+		--dropdown-bg: #ffffff;
+
+		/* Light-theme pill shadow: soft violet-tinted drops only, no inset
+		   highlight (which would read as a hairline on cream). Lower alpha
+		   so the pill doesn't project a dark rectangle on the page bg when
+		   content above the pill ends. */
+		--tab-bar-shadow:
+			0 10px 24px -10px rgba(28, 22, 50, 0.18), 0 4px 10px -4px
+			rgba(28, 22, 50, 0.1);
+
+		/* Real paper shadow — three layered shadows give that
+		   "card sitting on a desk" feel without being heavy */
+		--card-shadow:
+			0 1px 2px rgba(28, 22, 50, 0.04), 0 4px 12px rgba(28, 22, 50, 0.05), 0 16px
+			32px rgba(28, 22, 50, 0.04);
+		--dropdown-shadow:
+			0 2px 4px rgba(28, 22, 50, 0.05), 0 12px 28px rgba(28, 22, 50, 0.12), 0 24px
+			48px rgba(28, 22, 50, 0.1);
+
+		/* When components mix the brand color into a fade gradient, the
+		   end-stop should be warm cream, not muddy near-black */
+		--gradient-fade: rgba(252, 247, 238, 0.65);
+
+		--scrollbar-thumb: rgba(28, 22, 50, 0.14);
+		--scrollbar-thumb-hover: rgba(28, 22, 50, 0.24);
+	}
+
+	* {
+		box-sizing: border-box;
+		font-family:
+			"Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+			sans-serif;
+	}
+
+	html,
+	body {
+		height: 100%;
+	}
+
+	body {
+		margin: 0;
+		min-height: 100vh;
+		color: var(--ink);
+		background: var(--bg-grad) fixed;
+		background-color: var(--bg-base);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		transition:
+			background-color 0.2s ease-out,
+			color 0.2s ease-out;
+	}
+
+	#root {
+		min-height: 100vh;
+	}
+
+	button {
+		font-family: inherit;
+	}
+}
+
+@layer components {
+	.glass {
+		background: var(--surface);
+		border: 1px solid var(--hairline);
+		border-radius: 16px;
+		backdrop-filter: blur(18px) saturate(140%);
+		-webkit-backdrop-filter: blur(18px) saturate(140%);
+		box-shadow: var(--card-shadow);
+	}
+
+	html.dark .glass {
+		/* dark theme cards rely on hairline + frosted blur, not shadow stack */
+		box-shadow: none;
+	}
+
+	.glass-2 {
+		background: var(--surface-2);
+		border: 1px solid var(--hairline);
+		border-radius: 16px;
+		backdrop-filter: blur(18px) saturate(140%);
+		-webkit-backdrop-filter: blur(18px) saturate(140%);
+		box-shadow: var(--card-shadow);
+	}
+
+	html.dark .glass-2 {
+		box-shadow: none;
+	}
+
+	.eyebrow {
+		font-family: "Geist Mono", ui-monospace, monospace;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		/* Use the secondary-ink tone so eyebrows carry real labelling
+		   weight; --muted is reserved for decorative-only context. */
+		color: var(--ink-2);
+	}
+
+	.mono {
+		font-family: "Geist Mono", ui-monospace, monospace;
+	}
+
+	.btn-primary {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		height: 42px;
+		padding: 0 18px;
+		border-radius: 12px;
+		background: var(--neon);
+		color: var(--neon-ink);
+		font-weight: 600;
+		font-size: 13px;
+		letter-spacing: -0.2px;
+		border: none;
+		cursor: pointer;
+		box-shadow: 0 8px 24px var(--neon-glow);
+		transition:
+			transform 0.18s ease-out,
+			box-shadow 0.18s ease-out;
+	}
+
+	.btn-primary:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 12px 32px var(--neon-glow);
+	}
+
+	.btn-ghost {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		height: 42px;
+		padding: 0 16px;
+		border-radius: 12px;
+		background: var(--surface-2);
+		border: 1px solid var(--hairline);
+		color: var(--ink);
+		font-weight: 500;
+		font-size: 13px;
+		cursor: pointer;
+		transition: background 0.18s ease-out;
+	}
+
+	.btn-ghost:hover {
+		background: var(--surface-hover);
+	}
+
+	.input-glass {
+		width: 100%;
+		height: 48px;
+		padding: 0 16px;
+		border-radius: 12px;
+		background: var(--surface-3);
+		border: 1px solid var(--hairline);
+		color: var(--ink);
+		font-size: 14px;
+		outline: none;
+		transition:
+			border-color 0.18s ease-out,
+			background 0.18s ease-out;
+	}
+
+	.input-glass::placeholder {
+		color: var(--muted);
+	}
+
+	.input-glass:focus {
+		border-color: var(--neon-border-strong);
+		background: var(--surface-2);
+	}
+}
+
+@keyframes dossier-rise {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes dossier-scan {
+	0% {
+		transform: translateX(-110%);
+	}
+	100% {
+		transform: translateX(110%);
+	}
+}
+
+.dossier-rise {
+	opacity: 0;
+	animation: dossier-rise 0.55s cubic-bezier(0.21, 0.85, 0.32, 1) forwards;
+}
+
+.dossier-scan {
+	animation: dossier-scan 2.4s ease-in-out 0.4s 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dossier-rise,
+	.dossier-scan {
+		animation: none;
+		opacity: 1;
+		transform: none;
+	}
+}
+
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--scrollbar-thumb);
+	border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--scrollbar-thumb-hover);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   Mobile-first foundation — Pocket OS
+   Safe-area insets are published from the Telegram WebApp SDK at runtime
+   via syncSafeAreaToCSS() in main-layout.tsx (--tg-safe-*). For non-
+   Telegram contexts (regular browser / PWA) we fall back to the CSS
+   `env(safe-area-inset-*)` values, which iOS/Android browsers populate
+   when the viewport has `viewport-fit=cover` (set in index.html).
+   The `max()` keeps both signals honored — Telegram wins when bigger,
+   the browser env wins when Telegram says 0. Zero on desktop.
+   ─────────────────────────────────────────────────────────────────────── */
+:root {
+	--tg-safe-top: 0px;
+	--tg-safe-right: 0px;
+	--tg-safe-bottom: 0px;
+	--tg-safe-left: 0px;
+	--safe-top: max(var(--tg-safe-top), env(safe-area-inset-top, 0px));
+	--safe-right: max(var(--tg-safe-right), env(safe-area-inset-right, 0px));
+	--safe-bottom: max(var(--tg-safe-bottom), env(safe-area-inset-bottom, 0px));
+	--safe-left: max(var(--tg-safe-left), env(safe-area-inset-left, 0px));
+	/* Bottom-tabs is a floating pill that hovers above the screen bottom.
+	   --tab-bar-h is the pill's own height; --tab-bar-gap is the air below
+	   the pill (in addition to --safe-bottom). Content padding-bottom adds
+	   another 8 px of breathing room above the pill. */
+	--tab-bar-h: 60px;
+	--tab-bar-gap: 12px;
+	--mobile-content-bottom: calc(
+		var(--tab-bar-h) +
+		var(--tab-bar-gap) +
+		var(--safe-bottom) +
+		8px
+	);
+}
+
+/* Reach helpers — `tap-44` enforces Apple/Android-friendly tap targets;
+   `edge-pad` is the canonical horizontal page padding (loose on mobile,
+   stays loose on desktop where sidebar already provides framing). */
+.tap-44 {
+	min-height: 44px;
+	min-width: 44px;
+}
+
+/* Hide the horizontal scrollbar on the bottom-tabs pill scroller.
+   Firefox + IE handled inline via scrollbar-width/msOverflowStyle;
+   WebKit needs a real selector rule. */
+.tab-bar-scroller::-webkit-scrollbar {
+	display: none;
+}
+.edge-pad {
+	padding-left: 16px;
+	padding-right: 16px;
+}
+@media (min-width: 768px) {
+	.edge-pad {
+		padding-left: 28px;
+		padding-right: 28px;
+	}
+}
+@media (min-width: 1024px) {
+	.edge-pad {
+		padding-left: 36px;
+		padding-right: 36px;
+	}
+}
+
+/* Scrollable rail with snap stops — used by horizontal day/kid chips,
+   schedule grid, etc. `overscroll-behavior` keeps the parent vertical
+   scroll from being hijacked by a horizontal swipe at the edges. */
+.snap-rail {
+	scroll-snap-type: x mandatory;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+.snap-rail::-webkit-scrollbar {
+	display: none;
+}
+.snap-rail > * {
+	scroll-snap-align: start;
+}
+
+/* Pulse for unread/attention dots — used by the bell badge in BottomTabs
+   when there's at least one unread notification. Stops animating with
+   prefers-reduced-motion. */
+@keyframes pulse-soft {
+	0%,
+	100% {
+		opacity: 0.6;
+		transform: scale(1);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1.18);
+	}
+}
+.pulse-soft {
+	animation: pulse-soft 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+	.pulse-soft {
+		animation: none;
+		opacity: 1;
+	}
+}

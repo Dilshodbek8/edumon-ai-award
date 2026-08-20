@@ -1,0 +1,36 @@
+.minimal-tiptap-editor .ProseMirror ol {
+	@apply list-decimal;
+}
+
+.minimal-tiptap-editor .ProseMirror ol ol {
+	list-style: lower-alpha;
+}
+
+.minimal-tiptap-editor .ProseMirror ol ol ol {
+	list-style: lower-roman;
+}
+
+.minimal-tiptap-editor .ProseMirror ul {
+	list-style: disc;
+}
+
+.minimal-tiptap-editor .ProseMirror ul ul {
+	list-style: circle;
+}
+
+.minimal-tiptap-editor .ProseMirror ul ul ul {
+	list-style: square;
+}
+
+.minimal-tiptap-editor ul[data-type="taskList"] {
+	list-style: none;
+	padding-left: 0;
+	margin: 0;
+}
+
+.minimal-tiptap-editor ul[data-type="taskList"] li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5rem;
+	margin-bottom: 0.25rem;
+}

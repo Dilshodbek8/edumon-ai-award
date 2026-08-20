@@ -1,0 +1,9 @@
+{
+	"recommendations": [
+		"nrwl.angular-console",
+		"biomejs.biome",
+		"github.copilot-chat",
+		"esbenp.prettier-vscode",
+		"ms-playwright.playwright"
+	]
+}

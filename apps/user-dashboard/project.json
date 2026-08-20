@@ -1,0 +1,75 @@
+{
+	"name": "user-dashboard",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "apps/user-dashboard/src",
+	"projectType": "application",
+	"tags": [],
+	"targets": {
+		"i18n:parse": {
+			"executor": "nx:run-commands",
+			"options": {
+				"commands": ["i18next 'src/**/*.{js,jsx,ts,tsx,hbs}' [-oc]"],
+				"cwd": "apps/user-dashboard"
+			}
+		},
+		"build": {
+			"executor": "@nx/vite:build",
+			"outputs": ["{options.outputPath}"],
+			"defaultConfiguration": "production",
+			"options": {
+				"outputPath": "dist/apps/user-dashboard"
+			},
+			"configurations": {
+				"development": {
+					"mode": "development"
+				},
+				"production": {
+					"mode": "production"
+				}
+			}
+		},
+		"serve": {
+			"executor": "@nx/vite:dev-server",
+			"defaultConfiguration": "development",
+			"options": {
+				"buildTarget": "user-dashboard:build"
+			},
+			"configurations": {
+				"development": {
+					"buildTarget": "user-dashboard:build:development",
+					"hmr": true
+				},
+				"production": {
+					"buildTarget": "user-dashboard:build:production",
+					"hmr": false
+				}
+			}
+		},
+		"preview": {
+			"executor": "@nx/vite:preview-server",
+			"defaultConfiguration": "development",
+			"options": {
+				"buildTarget": "user-dashboard:build"
+			},
+			"configurations": {
+				"development": {
+					"buildTarget": "user-dashboard:build:development"
+				},
+				"production": {
+					"buildTarget": "user-dashboard:build:production"
+				}
+			}
+		},
+		"test": {
+			"executor": "@nx/vitest:test",
+			"outputs": ["{options.reportsDirectory}"],
+			"options": {
+				"reportsDirectory": "../../coverage/apps/user-dashboard"
+			}
+		},
+		"lint": {
+			"executor": "@nx/eslint:lint",
+			"outputs": ["{options.outputFile}"]
+		}
+	}
+}

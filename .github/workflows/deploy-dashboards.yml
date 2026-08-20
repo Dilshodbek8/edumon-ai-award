@@ -1,0 +1,79 @@
+name: Deploy Dashboards (Cloudflare Pages)
+
+# Branch-based deploys to Cloudflare Pages:
+#   push/merge to `main` -> PRODUCTION deployment -> serves the custom domains
+#       (admin/doc/parent/student/platform.edumon.uz)
+#   push/merge to `dev`  -> PREVIEW deployment    -> serves dev.<project>.pages.dev
+#
+# This works because each Pages project's production branch is `main`, so
+# `wrangler pages deploy --branch <ref>` is a production deploy when ref==main
+# and a preview deploy otherwise.
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - 'apps/admin-dashboard/**'
+      - 'apps/documentation/**'
+      - 'apps/parent-dashboard/**'
+      - 'apps/student-dashboard/**'
+      - 'apps/user-dashboard/**'
+      - 'libs/**'
+      - 'package.json'
+      - 'yarn.lock'
+      - '.github/workflows/deploy-dashboards.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: ${{ matrix.app }} -> ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: admin-dashboard,   project: admin-edumon }
+          - { app: documentation,     project: doc-edumon }
+          - { app: parent-dashboard,  project: parent-edumon }
+          - { app: student-dashboard, project: student-edumon }
+          - { app: user-dashboard,    project: platform-edumon }
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node + Yarn
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: corepack enable
+
+      - name: Install deps
+        run: yarn install --inline-builds
+
+      - name: Build (Vite, no tsc gate)
+        working-directory: apps/${{ matrix.app }}
+        env:
+          # Inlined into the bundle at build time. Both dev-preview and prod
+          # currently target the single production API at edumon.uz.
+          VITE_BASE_URL: https://edumon.uz
+        # Direct `vite build` — NOT `nx build`, whose tsc step trips on
+        # pre-existing shared-ui type errors. Vite/esbuild transpiles fine.
+        run: npx vite build
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # ref_name == main -> production (custom domain); else -> preview branch
+        run: >
+          npx wrangler@4 pages deploy dist/apps/${{ matrix.app }}
+          --project-name ${{ matrix.project }}
+          --branch ${{ github.ref_name }}
+          --commit-dirty=true

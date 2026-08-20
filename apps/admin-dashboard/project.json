@@ -1,0 +1,81 @@
+{
+	"name": "admin-dashboard",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"sourceRoot": "apps/admin-dashboard/src",
+	"projectType": "application",
+	"tags": [],
+	"targets": {
+		"i18n:parse": {
+			"executor": "nx:run-commands",
+			"options": {
+				"commands": ["i18next 'src/**/*.{js,jsx,ts,tsx,hbs}' [-oc]"],
+				"cwd": "apps/admin-dashboard"
+			}
+		},
+		"build": {
+			"executor": "@nx/vite:build",
+			"outputs": ["{options.outputPath}"],
+			"defaultConfiguration": "production",
+			"options": {
+				"outputPath": "dist/apps/admin-dashboard"
+			},
+			"configurations": {
+				"development": {
+					"mode": "development"
+				},
+				"production": {
+					"mode": "production"
+				}
+			}
+		},
+		"serve": {
+			"executor": "@nx/vite:dev-server",
+			"defaultConfiguration": "development",
+			"options": {
+				"buildTarget": "admin-dashboard:build"
+			},
+			"configurations": {
+				"development": {
+					"buildTarget": "admin-dashboard:build:development",
+					"hmr": true
+				},
+				"production": {
+					"buildTarget": "admin-dashboard:build:production",
+					"hmr": false
+				}
+			}
+		},
+		"preview": {
+			"executor": "@nx/vite:preview-server",
+			"defaultConfiguration": "development",
+			"options": {
+				"buildTarget": "admin-dashboard:build"
+			},
+			"configurations": {
+				"development": {
+					"buildTarget": "admin-dashboard:build:development"
+				},
+				"production": {
+					"buildTarget": "admin-dashboard:build:production"
+				}
+			}
+		},
+		"test": {
+			"executor": "@nx/vitest:test",
+			"outputs": ["{options.reportsDirectory}"],
+			"options": {
+				"reportsDirectory": "../../coverage/apps/admin-dashboard"
+			}
+		},
+		"lint": {
+			"executor": "@nx/eslint:lint",
+			"outputs": ["{options.outputFile}"]
+		},
+		"serve-static": {
+			"executor": "@nx/web:file-server",
+			"options": {
+				"buildTarget": "admin-dashboard:build"
+			}
+		}
+	}
+}
